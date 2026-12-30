@@ -10,6 +10,7 @@
 - npm 包名改为 **`dsh-unbound`**，模块标识、安装/更新/回滚校验、状态与测试中的包身份同步迁移；旧 `purge-community` / `dsh-purge` 命令别名保留过渡；
 - 仓库地址、安装源、更新源全部切到 `https://github.com/youywef/dsh-unbound`；旧 `dsh-purge Community` Release 链接在升级识别中继续兼容；
 - 重写根目录 `README.md` / `README.zh-CN.md` 为 DSH Unbound 自己的简洁文档；上游原始文档保留在 `docs/upstream/`；
+- 面板主题主色从上游的绿色系改为 DSH Unbound 的蓝色系（`#2563eb` / `#1d4ed8`），重新构建 `client.js`；
 - 面板源码中的帮助/欢迎链接指向本分支仓库；通过 `npm run build:client` 重新生成 `client.js`（`npm run check:client` 校验一致）。
 
 ### Added

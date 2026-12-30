@@ -272,7 +272,7 @@
 /* 主按钮：不要用 brand-primary 当底色——深色模式下它是高亮文字色，
    直接铺成背景就成了"白底白字"的方块。这里用固定的实心绿 + 白字。 */
 .dshpp-page {
-  --dshpp-solid: #2f6b4f;
+  --dshpp-solid: #2563eb;
   --dshpp-solid-hover: #3a8260;
   --dshpp-solid-danger: #a63b3b;
   --dshpp-solid-danger-hover: #bd4747;

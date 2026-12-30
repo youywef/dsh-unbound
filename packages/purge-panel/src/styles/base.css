@@ -37,13 +37,13 @@
   );
   --dshpp-fill: color-mix(
     in srgb,
-    var(--dsw-alias-brand-primary, #6d8f78) 14%,
+    #2563eb 14%,
     transparent
   );
-  --dshpp-accent: var(--dsw-alias-brand-primary, #3f6b52);
+  --dshpp-accent: #2563eb;
   --dshpp-accent-soft: color-mix(
     in srgb,
-    var(--dsw-alias-brand-primary, #6d8f78) 18%,
+    #2563eb 18%,
     transparent
   );
   --dshpp-ok: #1f7a45;
@@ -597,8 +597,8 @@
 .dshpp-restart-card .dshpp-btn-primary,
 .dshpp-restart-card .dshpp-btn-primary:hover:not(:disabled) {
   color: #fff;
-  background: #2f6b4f;
-  border-color: #2f6b4f;
+  background: #2563eb;
+  border-color: #2563eb;
 }
 body[data-ds-dark-theme] .dshpp-restart-card,
 .dshpp-restart-mask[data-theme="dusk"] .dshpp-restart-card {
@@ -962,8 +962,8 @@ body:not([data-ds-dark-theme]) .dshpp-auth-ops button {
   );
 }
 body:not([data-ds-dark-theme]) .dshpp-auth-ops button.primary {
-  background: var(--dsw-alias-brand-primary, #3f6b52);
-  border-color: var(--dsw-alias-brand-primary, #3f6b52);
+  background: var(--dsw-alias-brand-primary, #1d4ed8);
+  border-color: var(--dsw-alias-brand-primary, #1d4ed8);
   color: #fff;
 }
 .dshpp-env-dialog {

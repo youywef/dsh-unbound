@@ -200,7 +200,7 @@ export function safeDiagnostics(state, versions) {
   const info = state?.ok === true ? state : {};
   const update = (versions ?? info.versions)?.available;
   const lines = [
-    "Purge Community · panel " +
+    "DSH Unbound · panel " +
       version(panel) +
       " · loaded " +
       version(info.runtime_evidence?.loaded?.version || info.plugin_version) +

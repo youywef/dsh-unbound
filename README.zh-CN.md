@@ -1,6 +1,10 @@
+> **DSH Unbound（独立分支）** — 基于 **dsh-purge Community v1.9.9**。原作者：小杨 / YuJunZhiXue；社区维护：kingcharleslzy-ai；MIT License。本分支与上游作者无隶属关系、未获官方背书。归属见 [UPSTREAM.md](UPSTREAM.md)，改动见 [CHANGELOG.md](CHANGELOG.md)。
+>
+> 首个新增工具：`node bin/unbound-report.js`（只读诊断报告，默认 Markdown、`--json`、`--out <file>`，自动脱敏主目录与用户名）。
+
 <div align="center">
 
-# dsh-purge Community
+# DSH Unbound
 
 **让 AI 更专注地辅助你的学习与动手实验。**
 

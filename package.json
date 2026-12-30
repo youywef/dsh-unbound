@@ -19,7 +19,9 @@
   },
   "bin": {
     "dsh-purge": "bin/dsh-purge.js",
-    "purge-community": "bin/community.js"
+    "purge-community": "bin/community.js",
+    "dsh-unbound": "bin/community.js",
+    "unbound-report": "bin/unbound-report.js"
   },
   "files": [
     "lib",
@@ -43,7 +45,9 @@
     "LICENSE",
     "NOTICE.md",
     "CONTRIBUTORS.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "UPSTREAM.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "embed-prompt": "node scripts/embed-default-prompt.mjs",
@@ -53,6 +57,7 @@
     "test:ui": "node packages/purge-panel/test/community.cjs && node packages/purge-panel/test/compaction-guard.cjs",
     "check:client": "node packages/purge-panel/scripts/build.mjs --community --check",
     "diagnose": "node bin/community.js diagnose",
+    "report": "node bin/unbound-report.js",
     "check:docs": "node scripts/check-docs.mjs",
     "smoke": "npm pack --ignore-scripts && node scripts/smoke.mjs",
     "test:electron": "node scripts/check-electron-selfcheck.mjs && node scripts/check-electron-diagnostic-target.mjs && node scripts/check-desktop-entry-runtime.mjs && node scripts/check-macos-handoff.mjs && npm run test:maintenance:electron",

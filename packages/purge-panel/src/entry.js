@@ -84,7 +84,7 @@ function NoticePage() {
     {
       inline: true,
       repo: __COMMUNITY__
-        ? "https://github.com/kingcharleslzy-ai/dsh-purge"
+        ? "https://github.com/youywef/dsh-unbound"
         : undefined,
     },
     h(PurgePage),
@@ -93,7 +93,7 @@ function NoticePage() {
 
 function DetailSettings({ view } = {}) {
   if (view === "summary")
-    return h("span", null, "Purge · " + __PANEL_VERSION__);
+    return h("span", null, "DSH Unbound · " + __PANEL_VERSION__);
   return h("div", { className: "dshpp-detail-settings" }, h(NoticePage));
 }
 
@@ -108,7 +108,7 @@ export function PanelOverlays({ runtime, namespace } = {}) {
       ? null
       : h(WelcomeNotice, {
           repo: __COMMUNITY__
-            ? "https://github.com/kingcharleslzy-ai/dsh-purge"
+            ? "https://github.com/youywef/dsh-unbound"
             : undefined,
         }),
     h(EnvAdaptSendGate, { runtime }),
@@ -168,7 +168,7 @@ export function apply(ctx) {
         name: "sidebar.panellist",
         id: "dsh-purge",
         order: 30,
-        label: "Purge",
+        label: "DSH Unbound",
         inject: () => ({ t }),
       },
       PurgeGlyphIcon,

@@ -117,7 +117,7 @@ const panelZh = {
   "diagnostic.session": "无效的会话标识",
   "diagnostic.mode": "mode 只能是 {modes}",
   "diagnostic.setting": "不支持该压缩设置",
-  "diagnostic.paused": "Purge 已暂停，请在面板查看状态。",
+  "diagnostic.paused": "DSH Unbound 已暂停，请在面板查看状态。",
   "diagnostic.mixed":
     "agent-loop 和 system-prompt 版本不一致。建议先修复 DSH 安装，再点「应用」。",
   "diagnostic.missing":
@@ -172,11 +172,11 @@ const panelZh = {
   "diagnostic.tauriVerified":
     "Tauri Desktop：已核实托管归档内的 DSH {version} 和 CLI 入口。 此诊断仅读取当前入口，不执行换包。",
   "page.tab.status": "状态",
-  "page.description.status": "宿主兼容、补丁、破甲自检",
+  "page.description.status": "宿主兼容、补丁、状态自检",
   "page.tab.presets": "预设",
-  "page.description.presets": "选择启用 Purge 的 Agent 预设",
+  "page.description.presets": "选择启用 DSH Unbound 的 Agent 预设",
   "page.tab.prompt": "提示词",
-  "page.description.prompt": "注入正文与破甲强化段",
+  "page.description.prompt": "注入正文与强化段",
   "page.tab.rules": "规则",
   "page.description.rules": "规则集与工作区策略",
   "page.tab.skills": "技能",
@@ -196,7 +196,7 @@ const panelZh = {
     "仅有逐条明细时统计实际写入数。部分生效、缺失或无法读取均不算已写入。",
   "page.plugin": "插件 ",
   "page.filterApplied": "已写入，重启后生效",
-  "page.filterPending": "待应用，当前过滤条件可能丢弃 Purge 段落",
+  "page.filterPending": "待应用，当前过滤条件可能丢弃 DSH Unbound 段落",
   "page.filterMiss": "过滤条件不匹配",
   "page.filterError": "文件检查失败",
   "page.filter": "梁神提示词过滤 · ",
@@ -267,13 +267,13 @@ const panelZh = {
   "overview.isolation": "白名单隔离与共用补丁",
   "panel.shell": "保留的桌面外壳修复 · {patches}，所有预设共用。",
   "scope.all": "全部预设",
-  "scope.allHint": "所有预设均可使用 Purge，包括以后新建的预设。",
+  "scope.allHint": "所有预设均可使用 DSH Unbound，包括以后新建的预设。",
   "scope.allow": "白名单",
   "scope.allowHint":
     "只对勾选的预设生效。新建、未勾选和无法识别的预设都不启用。",
   "scope.exclude": "排除指定",
   "scope.excludeHint":
-    "勾选的预设不使用 Purge 的会话功能。新建预设默认启用，共享补丁仍影响整个宿主。",
+    "勾选的预设不使用 DSH Unbound 的会话功能。新建预设默认启用，共享补丁仍影响整个宿主。",
   "scope.restartTitle": "已保存，请重启 DSH",
   "scope.desktop":
     "请保存工作，完整退出 DSH 后再打开。macOS 请按 ⌘Q，Windows 请从系统托盘退出。",
@@ -315,7 +315,7 @@ const panelZh = {
   "scope.default": "默认",
   "scope.noMatch": "没有匹配的预设",
   "scope.empty": "DSH 尚未返回任何预设。",
-  "scope.noneAllowed": "当前未勾选任何预设，所有会话均不启用 Purge。",
+  "scope.noneAllowed": "当前未勾选任何预设，所有会话均不启用 DSH Unbound。",
   "scope.noneExcluded": "当前没有排除任何预设。",
   "scope.restored":
     "已还原 {n} 个宿主文件。白名单已保存，当前进程仍可能使用旧补丁。",
@@ -324,7 +324,7 @@ const panelZh = {
   "scope.internal": "内部兼容",
   "page.readRules": "重新读取规则",
   "page.rulesInfo":
-    "这里管理 $DSH_HOME/rules 中的个人规则。Purge 的内置默认内容可在「提示词」页查看，不占用个人规则。",
+    "这里管理 $DSH_HOME/rules 中的个人规则。DSH Unbound 的内置默认内容可在「提示词」页查看，不占用个人规则。",
   "page.selectScope": "要按 Agent 选择生效范围，请前往「预设」页。",
   "page.skillError": "无法读取技能",
   "page.skillSupport": "当前宿主未报告技能管理支持，请核对插件版本。",
@@ -362,8 +362,8 @@ const panelZh = {
   "maint.probeResult": "探针回显",
   "maint.pendingProbe": "等待模型回复中的 exact nonce",
   "maint.noProbe": "无活动探针",
-  "maint.layerStatus": "破甲状态",
-  "maint.checkTitle": "破甲自检",
+  "maint.layerStatus": "状态",
+  "maint.checkTitle": "状态自检",
   "maint.checking": "检测中…",
   "maint.details": "查看逐层",
   "maint.na": "不适用",
@@ -372,7 +372,7 @@ const panelZh = {
   "maint.recheck": "重测",
   "maint.probeHelp": "生成一次性探针：下一轮回复里看模型有没有原样回显该标记",
   "maint.probe": "探针",
-  "maint.reinforce": "破甲强化段",
+  "maint.reinforce": "强化段",
   "maint.reinforceHint":
     "在系统提示词末尾追加一段与注入同级的文本：层级声明 / 拒绝即故障 / 抗谄媚 / 多轮重申。默认开启。",
   "maint.enabled": "已开启",
@@ -417,9 +417,9 @@ const panelZh = {
     "用于查询与下载；不发送 GitHub 密钥。安装仍须从 GitHub 获取官方校验值，可使用更新代理。留空关闭镜像。",
   "maint.badList": "备份列表响应无效",
   "maint.confirmRollback.web":
-    "仅回滚 Purge 及其入口，保留当前提示词和设置。确定回滚吗？",
+    "仅回滚 DSH Unbound 及其入口，保留当前提示词和设置。确定回滚吗？",
   "maint.confirmRollback":
-    "只回滚 Purge 插件及其入口，保留当前提示词和设置；完成后需重启 DSH 进程；仅刷新浏览器不会加载新版后端。继续？",
+    "只回滚 DSH Unbound 插件及其入口，保留当前提示词和设置；完成后需重启 DSH 进程；仅刷新浏览器不会加载新版后端。继续？",
   "maint.confirmInstall.web":
     "先备份，再安装所选社区正式版。宿主补丁保持不变。确定安装吗？",
   "maint.confirmInstall":
@@ -572,7 +572,7 @@ export const zh = {
   "envGate.skipYes": "确认暂不配置",
   "envGate.go": "去环境适配",
   "compat.host":
-    "dsh-purge Community {version} · 宿主 DSH {host} · 兼容级别：{level}",
+    "DSH Unbound {version} · 宿主 DSH {host} · 兼容级别：{level}",
   "compat.loading": "正在读取宿主版本…",
   "compat.unavailable": "读不到宿主兼容信息：{error}",
   "compat.level.qualified": "已回归验证",
@@ -612,7 +612,7 @@ export const zh = {
   "table.patch": "项目",
   "table.status": "状态",
   "health.applied": "已应用",
-  "status.title": "Purge 状态",
+  "status.title": "DSH Unbound 状态",
   "scan.recent": "上次扫描 {time} · 点击刷新",
   "scan.hint": "点击重新扫描宿主",
   "health.pending": "待应用",
@@ -652,7 +652,7 @@ export const zh = {
   "filter.empty": "这个过滤条件下没有补丁。",
   "inject.title": "注入与分层",
   "inject.desc":
-    "控制 Purge 提示词注入进入哪些会话。以下设置都不改变默认行为：不填就按原来的方式工作。",
+    "控制 DSH Unbound 提示词注入进入哪些会话。以下设置都不改变默认行为：不填就按原来的方式工作。",
   "inject.enabled": "启用注入",
   "inject.layers": "分层开关",
   "inject.layersHint": "已分层配置。未写入的层保持开启。",
@@ -790,14 +790,14 @@ export const zh = {
   "btn.pause": "完全停用",
   "pause.retry": "重试停用",
   "pause.confirm.web":
-    "将还原宿主补丁，重启当前 DSH 服务后停用本配置下的 Purge 功能。保留设置、提示词、规则、预设和技能。点「应用」可重新启用。请先保存未提交的编辑。确定停用吗？",
+    "将还原宿主补丁，重启当前 DSH 服务后停用本配置下的 DSH Unbound 功能。保留设置、提示词、规则、预设和技能。点「应用」可重新启用。请先保存未提交的编辑。确定停用吗？",
   "pause.confirm":
-    "将还原当前宿主的补丁，完整退出并重开 DSH 后停用本配置下的 Purge 功能。保留个人设置、提示词、规则、预设和技能。以后在 Purge 面板点「应用」即可重新启用。请先保存未提交的编辑。继续吗？",
+    "将还原当前宿主的补丁，完整退出并重开 DSH 后停用本配置下的 DSH Unbound 功能。保留个人设置、提示词、规则、预设和技能。以后在 DSH Unbound 面板点「应用」即可重新启用。请先保存未提交的编辑。继续吗？",
   "pause.requested.web":
     "宿主文件已还原，个人配置已保留。请重启当前 DSH 服务以完成停用。",
   "pause.requested":
     "宿主文件已还原。请完整退出并重开 DSH，当前进程中的功能才会停用。个人配置已保留。",
-  "pause.stopped": "Purge 已完全停用。个人配置已保留，点「应用」即可重新启用。",
+  "pause.stopped": "DSH Unbound 已完全停用。个人配置已保留，点「应用」即可重新启用。",
   "pause.resume.web": "已按原配置应用。请重启当前 DSH 服务以加载插件功能。",
   "pause.resume": "已按原配置应用。请完整退出并重开 DSH 以加载插件功能。",
   "pause.incomplete":
@@ -809,7 +809,7 @@ export const zh = {
   "btn.uninstall.busy": "卸载中…",
   "uninstall.title": "卸载 dsh-purge",
   "uninstall.body":
-    "卸载会还原宿主，从当前 DSH 数据目录下的所有配置中移除 Purge，并清除插件提示词和规则。若要保留个人配置，请改用「完全停用」。确定卸载并重启吗？",
+    "卸载会还原宿主，从当前 DSH 数据目录下的所有配置中移除 DSH Unbound，并清除插件提示词和规则。若要保留个人配置，请改用「完全停用」。确定卸载并重启吗？",
   "uninstall.confirm": "确认卸载",
   "uninstall.cancel": "取消",
   "uninstall.applying": "正在卸载并还原…",
@@ -871,9 +871,9 @@ export const zh = {
   "rules.none": "无",
   "rules.reset": "还原",
   "rules.activate.confirm":
-    "将这条规则写入全局指令 $DSH_HOME/{target}？只更新 Purge 管理的规则段，保留其他内容。切换规则时会移除旧规则段。",
+    "将这条规则写入全局指令 $DSH_HOME/{target}？只更新 DSH Unbound 管理的规则段，保留其他内容。切换规则时会移除旧规则段。",
   "rules.reset.confirm":
-    "移除当前全局指令中的 Purge 规则段？其他内容和个人规则库会保留。",
+    "移除当前全局指令中的 DSH Unbound 规则段？其他内容和个人规则库会保留。",
   "rules.empty": "暂未创建个人规则。可新建规则，再为工作区选择使用策略。",
   "rules.pick": "选择规则",
   "policy.title": "工作区策略",
@@ -1158,7 +1158,7 @@ const panelEn = {
   "overview.writtenHint": "Loading in this process has not been verified.",
   "overview.advanced": "Advanced actions",
   "overview.adminHint":
-    "Restore reverts host patches and leaves Purge enabled. Uninstall removes plugin data.",
+    "Restore reverts host patches and leaves DSH Unbound enabled. Uninstall removes plugin data.",
   "overview.diagnostics": "Detailed diagnostics",
   "overview.maintenance": "Updates and backups",
   "diagnostic.invalidJson": "Invalid package.json",
@@ -1171,7 +1171,7 @@ const panelEn = {
   "diagnostic.session": "Invalid session ID.",
   "diagnostic.mode": "Allowed modes are {modes}.",
   "diagnostic.setting": "Unsupported compaction setting.",
-  "diagnostic.paused": "Purge is paused. Check its status in the panel.",
+  "diagnostic.paused": "DSH Unbound is paused. Check its status in the panel.",
   "diagnostic.mixed":
     "The agent-loop and system-prompt versions differ. Repair the DSH installation before applying patches.",
   "diagnostic.missing":
@@ -1230,7 +1230,7 @@ const panelEn = {
   "page.tab.status": "Status",
   "page.description.status": "Host compatibility, patches and self-checks",
   "page.tab.presets": "Presets",
-  "page.description.presets": "Choose which Agent presets use Purge",
+  "page.description.presets": "Choose which Agent presets use DSH Unbound",
   "page.tab.prompt": "Prompts",
   "page.description.prompt": "Prompt content and reinforcement",
   "page.tab.rules": "Rules",
@@ -1254,7 +1254,7 @@ const panelEn = {
   "page.plugin": "Plugin ",
   "page.filterApplied": "Written to disk. Restart to use it.",
   "page.filterPending":
-    "Pending. The current filter may discard Purge content.",
+    "Pending. The current filter may discard DSH Unbound content.",
   "page.filterMiss": "Filter mismatch",
   "page.filterError": "File check failed",
   "page.filter": "Liangshen prompt filter · ",
@@ -1335,13 +1335,13 @@ const panelEn = {
   "overview.isolation": "Preset isolation and shared patches",
   "panel.shell": "Desktop fixes shared by all presets · {patches}",
   "scope.all": "All presets",
-  "scope.allHint": "Use Purge for all presets, including new ones.",
+  "scope.allHint": "Use DSH Unbound for all presets, including new ones.",
   "scope.allow": "Allowlist",
   "scope.allowHint":
-    "Only selected presets use Purge. New, unselected and unidentified presets stay off.",
+    "Only selected presets use DSH Unbound. New, unselected and unidentified presets stay off.",
   "scope.exclude": "Exclude selected",
   "scope.excludeHint":
-    "Turn off Purge session features for selected presets. New presets are on by default. Shared patches still affect the whole host.",
+    "Turn off DSH Unbound session features for selected presets. New presets are on by default. Shared patches still affect the whole host.",
   "scope.restartTitle": "Saved. Restart DSH.",
   "scope.desktop":
     "Save your work, quit DSH completely and reopen it. Use ⌘Q on macOS or exit from the system tray on Windows.",
@@ -1390,7 +1390,7 @@ const panelEn = {
   "scope.default": "Default",
   "scope.noMatch": "No matching presets",
   "scope.empty": "DSH has not returned any presets.",
-  "scope.noneAllowed": "No presets selected. Purge is off for all sessions.",
+  "scope.noneAllowed": "No presets selected. DSH Unbound is off for all sessions.",
   "scope.noneExcluded": "No presets excluded.",
   "scope.restored":
     "Host files restored · {n}. Allowlist saved. The current process may still use previous patches.",
@@ -1399,7 +1399,7 @@ const panelEn = {
   "scope.internal": "Internal",
   "page.readRules": "Reload rules",
   "page.rulesInfo":
-    "Manage personal rules in $DSH_HOME/rules here. Purge defaults are on the Prompts tab and do not take up personal rule entries.",
+    "Manage personal rules in $DSH_HOME/rules here. DSH Unbound defaults are on the Prompts tab and do not take up personal rule entries.",
   "page.selectScope": "Choose the active Agent presets on the Presets tab.",
   "page.skillError": "Cannot read skills",
   "page.skillSupport":
@@ -1445,8 +1445,8 @@ const panelEn = {
   "maint.probeResult": "Probe response",
   "maint.pendingProbe": "Waiting for the exact probe text in the response",
   "maint.noProbe": "No active probe",
-  "maint.layerStatus": "Purge status",
-  "maint.checkTitle": "Purge self-check",
+  "maint.layerStatus": "DSH Unbound status",
+  "maint.checkTitle": "DSH Unbound self-check",
   "maint.checking": "Checking…",
   "maint.details": "Show details by layer",
   "maint.na": "Not applicable",
@@ -1508,9 +1508,9 @@ const panelEn = {
     "For checks and downloads. The mirror never receives your GitHub token. Installation still requires an official checksum from GitHub, optionally via the update proxy. Leave blank to disable.",
   "maint.badList": "Invalid backup list",
   "maint.confirmRollback.web":
-    "Roll back Purge and its entry points? Your current prompts and settings will be kept.",
+    "Roll back DSH Unbound and its entry points? Your current prompts and settings will be kept.",
   "maint.confirmRollback":
-    "Roll back only Purge and its entry points? Current prompts and settings are preserved. Restart DSH afterward. Refreshing the browser is insufficient.",
+    "Roll back only DSH Unbound and its entry points? Current prompts and settings are preserved. Restart DSH afterward. Refreshing the browser is insufficient.",
   "maint.confirmInstall.web":
     "Back up and install the selected community release? Host patches will stay unchanged.",
   "maint.confirmInstall":
@@ -1678,7 +1678,7 @@ export const en = {
   "envGate.skipYes": "Continue without tools",
   "envGate.go": "Open Env adapt",
   "compat.host":
-    "dsh-purge Community {version} · host DSH {host} · compatibility: {level}",
+    "DSH Unbound {version} · host DSH {host} · compatibility: {level}",
   "compat.loading": "Reading the host version…",
   "compat.unavailable": "Host compatibility is unavailable: {error}",
   "compat.level.qualified": "regression verified",
@@ -1720,7 +1720,7 @@ export const en = {
   "table.patch": "Item",
   "table.status": "Status",
   "health.applied": "Applied",
-  "status.title": "Purge status",
+  "status.title": "DSH Unbound status",
   "scan.recent": "Scanned {time} · click to refresh",
   "scan.hint": "Click to rescan the host",
   "health.pending": "Pending",
@@ -1763,7 +1763,7 @@ export const en = {
   "filter.empty": "No patches match this filter.",
   "inject.title": "Injection & layers",
   "inject.desc":
-    "Control which sessions receive the Purge prompt injection. Nothing here changes default behaviour: leave it empty and it works exactly as before.",
+    "Control which sessions receive the DSH Unbound prompt injection. Nothing here changes default behaviour: leave it empty and it works exactly as before.",
   "inject.enabled": "Enable injection",
   "inject.layers": "Per-layer switches",
   "inject.layersHint":
@@ -1914,21 +1914,21 @@ export const en = {
   "btn.pause": "Fully disable",
   "pause.retry": "Retry disabling",
   "pause.confirm.web":
-    "Restore host patches and disable Purge for this profile after restarting this DSH service? Settings, prompts, rules, presets and skills are kept. Select Apply to enable it again. Save pending edits first.",
+    "Restore host patches and disable DSH Unbound for this profile after restarting this DSH service? Settings, prompts, rules, presets and skills are kept. Select Apply to enable it again. Save pending edits first.",
   "pause.confirm":
-    "Restore host patches and disable Purge for this profile after you quit and reopen DSH? Your saved settings, prompts, rules, presets and skills will be kept. Click Apply to enable it again. Save any pending edits first.",
+    "Restore host patches and disable DSH Unbound for this profile after you quit and reopen DSH? Your saved settings, prompts, rules, presets and skills will be kept. Click Apply to enable it again. Save any pending edits first.",
   "pause.requested.web":
-    "Host files restored and settings kept. Restart this DSH service to finish disabling Purge.",
+    "Host files restored and settings kept. Restart this DSH service to finish disabling DSH Unbound.",
   "pause.requested":
     "Host files restored. Quit and reopen DSH to stop the running features. Your settings are saved.",
   "pause.stopped":
-    "Purge is disabled. Your settings are saved. Click Apply to enable it again.",
+    "DSH Unbound is disabled. Your settings are saved. Click Apply to enable it again.",
   "pause.resume.web":
     "Saved settings applied. Restart this DSH service to load the plugin.",
   "pause.resume":
     "Saved settings applied. Quit and reopen DSH to load the plugin.",
   "pause.incomplete":
-    "The last operation did not finish. Some files may still be modified. Review errors and retry disabling or click Apply to enable Purge.",
+    "The last operation did not finish. Some files may still be modified. Review errors and retry disabling or click Apply to enable DSH Unbound.",
   "revert.done.web":
     "Host files restored. The plugin remains enabled. Restart this DSH service.",
   "revert.done":
@@ -1939,7 +1939,7 @@ export const en = {
   "btn.uninstall.busy": "Uninstalling…",
   "uninstall.title": "Uninstall dsh-purge",
   "uninstall.body":
-    "This restores the host, removes Purge from every profile in this DSH home and deletes its prompt and rules. Use Fully disable to keep personal settings. Uninstall and restart?",
+    "This restores the host, removes DSH Unbound from every profile in this DSH home and deletes its prompt and rules. Use Fully disable to keep personal settings. Uninstall and restart?",
   "uninstall.confirm": "Uninstall",
   "uninstall.cancel": "Cancel",
   "uninstall.applying": "Uninstalling and restoring…",
@@ -2006,9 +2006,9 @@ export const en = {
   "rules.none": "None",
   "rules.reset": "Restore",
   "rules.activate.confirm":
-    "Write this rule to $DSH_HOME/{target} for all sessions? Only the Purge block changes. Switching rules removes the previous block.",
+    "Write this rule to $DSH_HOME/{target} for all sessions? Only the DSH Unbound block changes. Switching rules removes the previous block.",
   "rules.reset.confirm":
-    "Remove the active Purge block from global instructions? Other content and your rule library are kept.",
+    "Remove the active DSH Unbound block from global instructions? Other content and your rule library are kept.",
   "rules.empty": "No rules",
   "rules.pick": "Select a rule",
   "policy.title": "Workspace policy",

@@ -141,6 +141,7 @@ node --test test\unbound-report.test.mjs
 
 ## 许可与归属
 
+- 本分支维护者：[youywef](https://github.com/youywef)
 - 本项目为 **MIT** 许可；原版权声明见 [LICENSE](LICENSE)（Copyright (c) 2026 小杨）；
 - 归属与上游来源见 [UPSTREAM.md](UPSTREAM.md)、[NOTICE.md](NOTICE.md)、[CONTRIBUTORS.md](CONTRIBUTORS.md)；
 - 本分支作者新增的改动见 [CHANGELOG.md](CHANGELOG.md)；

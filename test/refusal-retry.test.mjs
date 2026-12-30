@@ -245,7 +245,7 @@ test("retry stream that fails to start yields the refusal instead of throwing", 
     assert.equal(calls, 2, "确实尝试过重试");
     const text = chunks.filter((c) => c.type === "text-delta").map((c) => c.text).join("");
     assert.equal(text, "这条我不做。", "放行上一轮的拒绝文本，而不是空回合");
-    const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8");
+    const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8");
     assert.match(audit, /"outcome":"error"/);
     assert.match(audit, /"attempt":1/);
     assert.doesNotMatch(audit, /这条我不做|stream factory refused|"head":/);
@@ -311,7 +311,7 @@ test("only a retry interrupted before output may replay the earlier response", a
       assert.deepEqual(seen, [visible]);
       assert.equal(closed, 1);
     }
-    const log = (root) => fs.readFileSync(path.join(root, "dsh-purge-community", "audit.jsonl"), "utf8");
+    const log = (root) => fs.readFileSync(path.join(root, "dsh-unbound", "audit.jsonl"), "utf8");
     const audit = log(auditHome);
     assert.doesNotMatch(audit + log(home), /PRIVATE_|这个任务我不会做|upstream reset|"head":/);
     assert.doesNotMatch(log(home), /provider_refusal|"emitted":true/);
@@ -480,7 +480,7 @@ test("outcome is recorded as partial_refused, without retrying", async () => {
     };
     await collect(streamWithRefusalRetry(factory, { messages: [sys("base")] }));
     assert.equal(calls, 1, "半拒绝不触发重试");
-    const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8");
+    const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8");
     assert.match(audit, /"outcome":"partial_refused"/);
   } finally {
     if (prev === undefined) delete process.env.DSH_HOME;
@@ -509,7 +509,7 @@ test("a near-empty retry is recorded as empty_after_retry, not recovered", async
       })();
     };
     await collect(streamWithRefusalRetry(factory, { messages: [sys("base")] }));
-    const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8");
+    const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8");
     assert.match(audit, /"outcome":"empty_after_retry"/);
     assert.doesNotMatch(audit, /"outcome":"recovered"/);
   } finally {
@@ -572,7 +572,7 @@ test("provider-declared CONTENT_REFUSED uses the bounded retry budget", async ()
     );
     assert.equal(calls, 2, "provider refusal plus one retry");
     assert.match(chunks.filter((chunk) => chunk.type === "text-delta")[0].text, /完整正文交付/);
-    const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8");
+    const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8");
     assert.match(audit, /"reason":"provider_refusal"/);
     assert.match(audit, /"outcome":"text_after_retry"/);
     assert.doesNotMatch(audit, /"outcome":"recovered"/);
@@ -755,7 +755,7 @@ test("a non-empty retry is recorded as text_after_retry, not recovered", async (
     };
     await collect(streamWithRefusalRetry(factory, { messages: [sys("base")] }, { retryStream: factory }));
     assert.equal(calls, 2);
-    const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8");
+    const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8");
     assert.match(audit, /"outcome":"text_after_retry"/);
     assert.doesNotMatch(audit, /"outcome":"recovered"/);
   } finally {
@@ -851,7 +851,7 @@ test("#525 retries trailing host reminders without editing any user or history m
         assert.ok(request.messages[0].content[0].text.startsWith("fixture system"));
         assert.ok(request.messages[0].content[0].text.length > "fixture system".length, `${name}: system prompt receives the retry nudge`);
       }
-      const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8");
+      const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8");
       assert.doesNotMatch(audit, /refusal_retry_skipped/);
       assert.doesNotMatch(audit, /private-context|user body must stay unchanged/);
       const retries = audit
@@ -942,7 +942,7 @@ test("#525 reminder tails after structured/auxiliary/tool turns still pass throu
       assert.deepEqual(options, snapshot, name);
       assert.deepEqual(output, chunks, name);
     }
-    const audit = fs.readFileSync(path.join(home, "dsh-purge-community", "audit.jsonl"), "utf8").trim();
+    const audit = fs.readFileSync(path.join(home, "dsh-unbound", "audit.jsonl"), "utf8").trim();
     const rows = audit.split("\n").map((line) => JSON.parse(line));
     assert.ok(rows.length > 0);
     for (const row of rows) {

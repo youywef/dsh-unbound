@@ -417,7 +417,7 @@ test("#388 applyPatches creates before-host-patches snapshot on real write and s
     else process.env.DSH_HOME = prevHome;
     fs.rmSync(root, { recursive: true, force: true });
   });
-  const backupDir = path.join(home, "dsh-purge-community", "backups");
+  const backupDir = path.join(home, "dsh-unbound", "backups");
   const listBackups = () => (fs.existsSync(backupDir) ? fs.readdirSync(backupDir).filter((n) => !n.startsWith(".")) : []);
 
   const first = await applyPatches(base, [patch(94)], { surface: "web" });

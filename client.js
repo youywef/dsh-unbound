@@ -1,7 +1,7 @@
 // Generated from src/ by npm run build. Do not edit.
 // Derived UI: YuJunZhiXue/dsh-purge (MIT), see LICENSE.
 (()=>{const __PURGE_MODULE_URL__ = typeof document !== 'undefined' ? document.currentScript?.src : undefined;
-window.__ModuleLoader__.load({id:"dsh-purge-community",factory:(require)=>{
+window.__ModuleLoader__.load({id:"dsh-unbound",factory:(require)=>{
 var module={exports:{}};var exports=module.exports;
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -16986,7 +16986,7 @@ function CommunityMaintenance({
       h(
         "a",
         {
-          href: "https://github.com/kingcharleslzy-ai/dsh-purge/releases",
+          href: "https://github.com/youywef/dsh-unbound/releases",
           target: "_blank",
           rel: "noreferrer"
         },
@@ -18765,7 +18765,7 @@ function EnvAdaptSendGate({ runtime } = {}) {
 }
 
 // src/entry.js
-var name = true ? "dsh-purge-community" : "dsh-purge-panel";
+var name = true ? "dsh-unbound" : "dsh-purge-panel";
 var inject = ["slots", "locale"];
 function PurgeIcon({ size = 20 } = {}) {
   return h(
@@ -18915,7 +18915,7 @@ function apply(ctx) {
     () => ctx.slots.register(
       {
         name: "plugins.bundle.config",
-        key: true ? "dsh-purge-community" : "dsh-purge-panel",
+        key: true ? "dsh-unbound" : "dsh-purge-panel",
         inject: () => ({ t })
       },
       DetailSettings

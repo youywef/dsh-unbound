@@ -45,22 +45,22 @@ jobs:
           test "$(head -n 1 "$notes")" = "# $version"
           test "$(grep -cE '^# [0-9]+\.[0-9]+\.[0-9]+' "$notes")" = 1
           test -n "$(tail -n +2 "$notes" | tr -d '[:space:]')"
-          test "$(node -p "require('./package.json').name")" = "dsh-purge-community"
+          test "$(node -p "require('./package.json').name")" = "dsh-unbound"
           expected="$(node -p "require('./lib/official-installer.json').sha256")"
           test "$expected" = "$(sha256sum lib/official-installer.exe | cut -d ' ' -f1)"
           npm pack --ignore-scripts
           for file in lib/official-installer.{exe,json}; do
-            tar -xOzf "dsh-purge-community-$version.tgz" "package/$file" | cmp - "$file"
+            tar -xOzf "dsh-unbound-$version.tgz" "package/$file" | cmp - "$file"
           done
           node scripts/smoke.mjs --release
-          cp "dsh-purge-community-$version.tgz" dsh-purge-community.tgz
-          sha256sum "dsh-purge-community-$version.tgz" dsh-purge-community.tgz > SHA256SUMS.txt
+          cp "dsh-unbound-$version.tgz" dsh-unbound.tgz
+          sha256sum "dsh-unbound-$version.tgz" dsh-unbound.tgz > SHA256SUMS.txt
       - uses: actions/upload-artifact@v7
         with:
           name: verified-release
           if-no-files-found: error
           path: |
-            dsh-purge-community*.tgz
+            dsh-unbound*.tgz
             SHA256SUMS.txt
 
   windows-acceptance:
@@ -90,7 +90,7 @@ jobs:
           version="$(node -p "require('./package.json').version")"
           test "$GITHUB_REF_NAME" = "v$version"
           sha256sum --check --strict SHA256SUMS.txt
-          cmp "dsh-purge-community-$version.tgz" dsh-purge-community.tgz
+          cmp "dsh-unbound-$version.tgz" dsh-unbound.tgz
           repo="repos/$GITHUB_REPOSITORY"
           sha="$(git rev-parse HEAD)"
           require_checked_master() {
@@ -112,7 +112,7 @@ jobs:
             jq -e --arg tag "$GITHUB_REF_NAME" 'all(.[][]; .tag_name != $tag)' >/dev/null || {
               echo "::error::Release already exists or could not be checked. Verify existing assets before recovery."; exit 1;
             }
-          files=("dsh-purge-community-$version.tgz" dsh-purge-community.tgz SHA256SUMS.txt)
+          files=("dsh-unbound-$version.tgz" dsh-unbound.tgz SHA256SUMS.txt)
           gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --draft \
             --title "dsh-purge Community $version" --notes-file "docs/releases/$version.md"
           id="$(gh api --paginate --slurp "$repo/releases?per_page=100" |
@@ -129,8 +129,8 @@ jobs:
           # as an append-only snapshot, without staging files from checkout.
           package="$RUNNER_TEMP/market-package"
           mkdir "$package"
-          tar -xzf dsh-purge-community.tgz --strip-components=1 -C "$package"
-          digest="sha256:$(sha256sum dsh-purge-community.tgz | cut -d ' ' -f1)"
+          tar -xzf dsh-unbound.tgz --strip-components=1 -C "$package"
+          digest="sha256:$(sha256sum dsh-unbound.tgz | cut -d ' ' -f1)"
           (
             export GIT_INDEX_FILE="$RUNNER_TEMP/market-package.index"
             git read-tree --empty
@@ -231,7 +231,7 @@ jobs:
         run: |
           version="$(node -p "require('./package.json').version")"
           for file in lib/official-installer.{exe,json}; do
-            tar -xOzf "dsh-purge-community-$version.tgz" "package/$file" | cmp - "$file"
+            tar -xOzf "dsh-unbound-$version.tgz" "package/$file" | cmp - "$file"
           done
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Windows'

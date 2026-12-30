@@ -318,7 +318,7 @@ test("startup and maintenance report the same mixed versions in a desktop-hosted
     assert.equal(compatibility.prompt_version, "0.2.1-rc.2");
     assert.equal(compatibility.qualified, false);
     assert.ok(warnings.mock.calls.some(({ arguments: args }) =>
-      args[0] === `[dsh-purge-community] ${compatibility.message}`));
+      args[0] === `[dsh-unbound] ${compatibility.message}`));
   } finally {
     await dispose();
   }
@@ -443,7 +443,7 @@ test("#378 desktop Apply rejects ambiguous and non-desktop profiles before extra
   const before = fs.readFileSync(archive);
   const sentinel = write(path.join(fx.resources, "app", "owner.txt"), "existing app");
   const savedArgv = process.argv;
-  const entry = {options:{name:"dsh-purge-community"}};
+  const entry = {options:{name:"dsh-unbound"}};
   const web = path.join(fx.home, "profiles", "web");
   const profileContext = {home:fx.home, dir:web};
   let edits = 0, saved = {enabled:true, custom:"keep"};
@@ -681,7 +681,7 @@ test("preset save preflights the whole host, rolls back failed edits and preserv
   const {pattern,replace}=ALL_PATCHES.find(p=>p.id===89).replacements[0];
   const file=write(path.join(fx.physicalHost,"dsh-tool-ask-user/lib/index.js"),replace);
   const backup=file+".dshpurge.bak";
-  const entry={options:{name:"dsh-purge-community"}};
+  const entry={options:{name:"dsh-unbound"}};
   let saved={enabled:true,custom:"untouched"}, refuse=true, edits=0;
   const profile=path.join(fx.home,"profiles/desktop/cordis.patch.yml");
   const original="- id: agent-default-model\n  config: {provider: a, model: b, reasoningEffort: low} # keep\n";

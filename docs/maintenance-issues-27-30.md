@@ -6,7 +6,7 @@
 
 旧逻辑把任意安装成功视为已安装，并按当前插件副本的版本检查更新。两个 profile 部分成功后，失败的副本可能被遗漏。
 
-新逻辑逐一读取各 profile 的 `node_modules/dsh-purge-community/package.json`。共享同一个包目录的 profile 也分别处理，因为 manifest 与链接各自独立。缺失或不可读的包显示为待修复，不视为最新。
+新逻辑逐一读取各 profile 的 `node_modules/dsh-unbound/package.json`。共享同一个包目录的 profile 也分别处理，因为 manifest 与链接各自独立。缺失或不可读的包显示为待修复，不视为最新。
 
 - `ok` 表示全部目标成功；`applied` 仅表示本次确实改动了至少一个目标。
 - 部分失败保留 `hasUpdate` 和各目标错误，不提交全局版本 pin，不写自动更新完成保护标记。

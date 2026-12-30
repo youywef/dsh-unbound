@@ -4,11 +4,13 @@
 
 基于 `dsh-purge Community v1.9.9`（上游提交 `e1f401d`）的独立分支首个开发版本。
 
-### Changed（用户可见品牌）
+### Changed（用户可见品牌与包身份）
 
 - 面板左侧入口、详情标题、状态诊断行和 locale 中的用户可见品牌从 **Purge / Purge Community** 改为 **DSH Unbound**；
-- 面板源码中的帮助/欢迎链接指向本分支仓库 `https://github.com/youywef/dsh-unbound`；
-- 通过 `npm run build:client` 重新生成 `client.js`（`npm run check:client` 校验一致）。
+- npm 包名改为 **`dsh-unbound`**，模块标识、安装/更新/回滚校验、状态与测试中的包身份同步迁移；旧 `purge-community` / `dsh-purge` 命令别名保留过渡；
+- 仓库地址、安装源、更新源全部切到 `https://github.com/youywef/dsh-unbound`；旧 `dsh-purge Community` Release 链接在升级识别中继续兼容；
+- 重写根目录 `README.md` / `README.zh-CN.md` 为 DSH Unbound 自己的简洁文档；上游原始文档保留在 `docs/upstream/`；
+- 面板源码中的帮助/欢迎链接指向本分支仓库；通过 `npm run build:client` 重新生成 `client.js`（`npm run check:client` 校验一致）。
 
 ### Added
 

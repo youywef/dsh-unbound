@@ -29,7 +29,7 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
   const saved = { DSH_HOME: process.env.DSH_HOME, DSH_PROFILE: process.env.DSH_PROFILE, PURGE_PROFILE_DIR: process.env.PURGE_PROFILE_DIR };
   try {
     const profile = path.join(home, "profiles", "desktop");
-    const pluginDir = path.join(profile, "node_modules", "dsh-purge-community");
+    const pluginDir = path.join(profile, "node_modules", "dsh-unbound");
     fs.mkdirSync(pluginDir, { recursive: true });
     fs.writeFileSync(path.join(profile, "package.json"), "{}");
     fs.writeFileSync(path.join(home, "prompt-inject.md"), "fixture instructions\n");
@@ -41,7 +41,7 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
     const core = await import("../lib/core.js");
     const instance = await import("../lib/instance.js");
     const { runningVersion } = await import("../lib/update.js");
-    fs.writeFileSync(path.join(pluginDir, "package.json"), JSON.stringify({ name: "dsh-purge-community", version: runningVersion() }));
+    fs.writeFileSync(path.join(pluginDir, "package.json"), JSON.stringify({ name: "dsh-unbound", version: runningVersion() }));
     const stampDir = path.join(home, "dsh-purge");
     fs.mkdirSync(stampDir, { recursive: true });
     const stampPath = path.join(stampDir, "applied.json");
@@ -91,9 +91,9 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
     assert.equal(fs.readFileSync(stampPath, "utf8"), renewed);
     // A profile chosen by the host must take precedence over the CLI default.
     const second = path.join(home, "profiles", "web");
-    const other = path.join(second, "node_modules", "dsh-purge-community");
+    const other = path.join(second, "node_modules", "dsh-unbound");
     fs.mkdirSync(other, { recursive: true });
-    fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-purge-community", version: "0.0.2" }));
+    fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-unbound", version: "0.0.2" }));
     installWebServer({ ...ctx, get(name) {
       return name === "profileContext" ? { home, dir: second } : ctx.get(name);
     } }, {});
@@ -106,7 +106,7 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
     assert.match(conflict.error, /0\.0\.2.*重新启动/);
     assert.equal(writes, before);
     assert.equal(fs.readFileSync(stampPath, "utf8"), stale);
-    fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-purge-community", version: runningVersion() }));
+    fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-unbound", version: runningVersion() }));
     assert.equal((await apply()).complete, true);
     assert.equal(reapply.readAppliedStamp().phase, "stamp-renewed");
     installWebServer(ctx, {});
@@ -114,7 +114,7 @@ test("manual apply route renews stamps and retains pending restart", async (t) =
     // pnpm changes the profile link, but the old physical package still exists.
     const old = pluginDir + "-old";
     fs.renameSync(pluginDir, old);
-    fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-purge-community", version: "99.0.0" }));
+    fs.writeFileSync(path.join(other, "package.json"), JSON.stringify({ name: "dsh-unbound", version: "99.0.0" }));
     fs.symlinkSync(other, pluginDir, process.platform === "win32" ? "junction" : "dir");
     const attempts = writes;
     assert.match((await apply(409)).error, /99\.0\.0/);

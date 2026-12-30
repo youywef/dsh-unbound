@@ -4,7 +4,7 @@
 
 ## 配置
 
-备份当前 profile 的 `cordis.patch.yml`，在已有 `id: dsh-purge`（`name: dsh-purge-community`）条目的 `config` 中合并：
+备份当前 profile 的 `cordis.patch.yml`，在已有 `id: dsh-purge`（`name: dsh-unbound`）条目的 `config` 中合并：
 
 ```yaml
 excludePresets: [roleplay, minimal]

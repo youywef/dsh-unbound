@@ -16986,7 +16986,7 @@ function CommunityMaintenance({
       h(
         "a",
         {
-          href: "https://github.com/kingcharleslzy-ai/dsh-purge/releases",
+          href: "https://github.com/youywef/dsh-unbound/releases",
           target: "_blank",
           rel: "noreferrer"
         },
@@ -18765,7 +18765,7 @@ function EnvAdaptSendGate({ runtime } = {}) {
 }
 
 // src/entry.js
-var name = false ? "dsh-purge-community" : "dsh-purge-panel";
+var name = false ? "dsh-unbound" : "dsh-purge-panel";
 var inject = ["slots", "locale"];
 function PurgeIcon({ size = 20 } = {}) {
   return h(
@@ -18822,7 +18822,7 @@ function NoticePage() {
     WelcomeNotice,
     {
       inline: true,
-      repo: false ? "https://github.com/kingcharleslzy-ai/dsh-purge" : void 0
+      repo: false ? "https://github.com/youywef/dsh-unbound" : void 0
     },
     h(PurgePage)
   );
@@ -18840,7 +18840,7 @@ function PanelOverlays({ runtime, namespace } = {}) {
     null,
     h("style", null, PURGE_CSS),
     compact ? null : h(WelcomeNotice, {
-      repo: false ? "https://github.com/kingcharleslzy-ai/dsh-purge" : void 0
+      repo: false ? "https://github.com/youywef/dsh-unbound" : void 0
     }),
     h(EnvAdaptSendGate, { runtime }),
     h(CompactionGuardNotice, { namespace }),
@@ -18915,7 +18915,7 @@ function apply(ctx) {
     () => ctx.slots.register(
       {
         name: "plugins.bundle.config",
-        key: false ? "dsh-purge-community" : "dsh-purge-panel",
+        key: false ? "dsh-unbound" : "dsh-purge-panel",
         inject: () => ({ t })
       },
       DetailSettings

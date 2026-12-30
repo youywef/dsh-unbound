@@ -29,7 +29,7 @@
 
 ## 1. 安装 / 更新失败
 
-**先选入口，别把社区脚本说成官方方法**：首次安装走 DSH 官方插件界面/市场，或该实例的 `dsh plugin --profile <实际名称> add <固定版本TGZ URL>`；社区内容是 `scripts/install.sh` / `scripts/install.ps1`、索引和 TGZ。本项目没有供该流程使用的裸 npm 包名——不运行 `add dsh-purge` / `add dsh-purge-community`，也不做全局 npm 安装。已有 `dsh-purge`/独立面板时走社区安装器迁移，**不能先卸载旧包**。
+**先选入口，别把社区脚本说成官方方法**：首次安装走 DSH 官方插件界面/市场，或该实例的 `dsh plugin --profile <实际名称> add <固定版本TGZ URL>`；社区内容是 `scripts/install.sh` / `scripts/install.ps1`、索引和 TGZ。本项目没有供该流程使用的裸 npm 包名——不运行 `add dsh-purge` / `add dsh-unbound`，也不做全局 npm 安装。已有 `dsh-purge`/独立面板时走社区安装器迁移，**不能先卸载旧包**。
 
 **执行顺序**：读目标 DSH 版本、可执行文件、`DSH_HOME`、profile → 确认已初始化（旧 Desktop CLI 默认 `desktop`，独立 dsh CLI 的新壳与 CLI/Web 默认 `web`，不能混用；不要下载另一套 npx 宿主装到桌面实例）→ 脚本下到独立临时路径 → 审阅 → dry-run → 按已有授权正式执行。dry-run 只验证前置条件、下载与 SHA256，不装依赖、不验证完整启动。
 
@@ -174,7 +174,7 @@ Linux CLI/Web 先按 README 下载脚本；只有已在仓库根目录才可用 
 
 ## 13. 预设加载与迁移
 
-- DSH 0.2.1 的 `tool-subagent` 不再接受 `toolFilter`：不能只删它——旧 deny 清单是子任务工具策略。`presets-plugin` 通过 `preset-compat.js` 先生成私有 SHA256 备份，再把策略转成原生子预设与父工具的 `agentPreset` 引用；父会话仍有全部工具，子会话只排除原清单中的工具，`maxDepth`、人设、其他配置与 `!!js` 表达式保留。原始 `agent.cordis.yml` / `preset.yml` 字节不改写。备份在 `$DSH_HOME/dsh-purge-community/preset-migrations/<id>-<hash>/`。
+- DSH 0.2.1 的 `tool-subagent` 不再接受 `toolFilter`：不能只删它——旧 deny 清单是子任务工具策略。`presets-plugin` 通过 `preset-compat.js` 先生成私有 SHA256 备份，再把策略转成原生子预设与父工具的 `agentPreset` 引用；父会话仍有全部工具，子会话只排除原清单中的工具，`maxDepth`、人设、其他配置与 `!!js` 表达式保留。原始 `agent.cordis.yml` / `preset.yml` 字节不改写。备份在 `$DSH_HOME/dsh-unbound/preset-migrations/<id>-<hash>/`。
 - 自动迁移只处理能逐项对应到原生工具行的单个 spawn deny 策略；未知工具、allow 策略、多个策略或已有独立子预设冲突时**停止并诊断**，不能静默放宽。注册 disposer 不代表成功，必须检查真实 `registry.resolve` 的 broken 字段。
 - 默认预设诊断：`not_needed` 表示确认字面正文无需处理、从必需分母排除；动态、损坏、重复或不可读配置保留 `unknown`，残留内容不匹配保持 `broken`。不执行 `!!js`、不读其他 profile 代替当前文件。
 - 验收用实际 Desktop Electron 跑 `test/desktop-presets.mjs`（`ELECTRON_RUN_AS_NODE=1`，`PURGE_TEST_HOST` 指向宿主 `node_modules/@deepseek-ai`），在隔离目录复现旧错误并核对真实工具可见性；不调用 LLM、不重启用户应用。

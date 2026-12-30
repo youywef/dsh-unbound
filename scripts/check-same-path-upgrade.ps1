@@ -91,7 +91,7 @@ function Install-Signed([string]$Version,[string]$Channel,[string[]]$Hash,[strin
 if ($Mode -eq 'candidate') {
     $pkg = (Resolve-Path -LiteralPath $Candidate).Path
     $baseline = Join-Path $root 'baseline.tgz'
-    curl.exe -fsSL --retry 2 --max-time 120 -o $baseline https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.8.17/dsh-purge-community-1.8.17.tgz
+    curl.exe -fsSL --retry 2 --max-time 120 -o $baseline https://github.com/youywef/dsh-unbound/releases/download/v1.8.17/dsh-unbound-1.8.17.tgz
     if ($LASTEXITCODE) { throw 'Historical plugin download failed' }
     # Keep the legacy install and #657 upgrade origin. Follow the newest pinned
     # stable desktop, never a moving network URL or a preview installer.
@@ -142,7 +142,7 @@ if ($Mode -like 'rc5-*') {
     # #280 / #345: same signed builds and same destination in four separate VMs.
     # Only the two positive controls retain the obsolete junction during install.
     $old = Join-Path $root 'old.tgz'
-    curl.exe -fsSL --retry 2 --max-time 120 -o $old 'https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.7.20/dsh-purge-community-1.7.20.tgz'
+    curl.exe -fsSL --retry 2 --max-time 120 -o $old 'https://github.com/youywef/dsh-unbound/releases/download/v1.7.20/dsh-unbound-1.7.20.tgz'
     if ($LASTEXITCODE -or (Get-FileHash $old).Hash -ne '5b3d66e804ea0b1cf6ef01035a292755ab9fea771b8f5338000954075dd6b45a') { throw 'Incorrect historical plugin digest' }
     tar.exe -xf $old -C $root package/lib package/package.json
     if ($LASTEXITCODE) { throw 'Cannot stage historical layout helper' }
@@ -217,7 +217,7 @@ fs.writeFileSync(path.join(profile,'cordis.patch.yml'),'[]\n');
 execFileSync(exe,['--expose-internals',cli,'plugin','--profile','desktop','add',tgz],{
   cwd:profile,stdio:'inherit',timeout:180000,env:{...process.env,ELECTRON_RUN_AS_NODE:'1',DSH_PROFILE:'desktop'}
 });
-assert(fs.statSync(path.join(profile,'node_modules/dsh-purge-community/lib/index.js')).isFile());
+assert(fs.statSync(path.join(profile,'node_modules/dsh-unbound/lib/index.js')).isFile());
 assert.equal(fs.lstatSync(link,{throwIfNoEntry:false}),undefined);
 // Use the real final handoff as well as the CLI. An earlier smoke test
 // manually removed the ASAR and missed a second, single-argument-only check.

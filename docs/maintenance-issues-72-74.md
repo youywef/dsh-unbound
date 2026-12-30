@@ -16,7 +16,7 @@
 
 ## #74：依赖名与包身份分开核对
 
-支持 `node_modules/dsh-purge-community`，以及实际 `package.json.name` 为 `dsh-purge-community` 的 `node_modules/dsh-purge` 别名。仅检查当前明确选定的 profile，优先其启用 bundle；不拿运行进程的旧版本代替磁盘版本，不扫描其他应用或全局安装。
+支持 `node_modules/dsh-unbound`，以及实际 `package.json.name` 为 `dsh-unbound` 的 `node_modules/dsh-purge` 别名。仅检查当前明确选定的 profile，优先其启用 bundle；不拿运行进程的旧版本代替磁盘版本，不扫描其他应用或全局安装。
 
 包缺失、身份/版本不符、不可读、多个不同的启用副本仍然报错。两个不同副本都未明确选中时也保持歧义。真正的上游 `dsh-purge` 不冒充社区版。自定义第三种依赖名不在本次自动迁移支持范围内，不能通过删除依赖或伪造版本消除错误。
 

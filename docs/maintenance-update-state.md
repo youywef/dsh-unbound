@@ -7,7 +7,7 @@
 ## 现在的证据
 
 - 运行版本：模块首次加载时固定，进程运行期间不随磁盘换包而变化。
-- 磁盘版本：从当前 profile 的逻辑 `node_modules/dsh-purge-community/package.json` 读取；不把 pnpm 旧 store 中的包当成当前安装，不借用其他 profile。
+- 磁盘版本：从当前 profile 的逻辑 `node_modules/dsh-unbound/package.json` 读取；不把 pnpm 旧 store 中的包当成当前安装，不借用其他 profile。
 - 两者相同：清除旧 `pendingVersion/restartRequired`；保留 `lastPendingVersion`、`pendingResolution`、安装时间及失败目标记录。即使加载的是回滚后的低版本，也能解除已过时的等待状态。
 - 两者不同：显示实际磁盘版本和运行版本，继续等待手动重启。升级和回滚均适用。仅同一待加载版本的多 profile 部分失败可走既有修复重试路径；不会因此覆盖另一次手动回滚。
 - 版本未知、包身份错误、文件缺失或不可读：明确显示状态核对错误，暂停自动安装。不得当作“已恢复”或隐藏旧记录。

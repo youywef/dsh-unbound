@@ -4,10 +4,10 @@
 
 ## 唯一安装目标
 
-- 仓库：`https://github.com/kingcharleslzy-ai/dsh-purge`
+- 仓库：`https://github.com/youywef/dsh-unbound`
 - **Plugin path (optional)：`.`**
 - manifest：`package.json`
-- 包名：`dsh-purge-community`
+- 包名：`dsh-unbound`
 - Bundle：`cordis.patch.yml`
 
 [打开已填写主插件目录的申请表](https://github.com/AI-Scarlett/DSH-Store/issues/new?template=plugin-submission.yml&repository=https%3A%2F%2Fgithub.com%2Fkingcharleslzy-ai%2Fdsh-purge&plugin-path=.)。发送前确认路径框仍为 `.`。表单当前提示“根目录留空”，但其 `safeRelativeDirectory()` 将空值视为自动发现；多插件仓库会因此出现 `SUBMISSION_PACKAGE_AMBIGUOUS`。显式 `.` 才表示根目录。

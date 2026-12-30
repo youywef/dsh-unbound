@@ -153,7 +153,7 @@ test('oversized Content-Length is reported before reading the release body', asy
 test('metadata-only version check requires the official published tag and never follows redirects', async () => {
   const { readPublishedVersion, checkUpdate } = await import('../lib/update.js');
   const { withUpdateEnvironment } = await import('../lib/update-http.js');
-  const repo = 'kingcharleslzy-ai/dsh-purge';
+  const repo = 'youywef/dsh-unbound';
   const release = { tag_name:'v1.7.11', draft:false, prerelease:false, html_url:`https://github.com/${repo}/releases/tag/v1.7.11` };
   const fetch = override => async url => {
     assert.equal(url.href, `https://api.github.com/repos/${repo}/releases/latest`);
@@ -165,7 +165,7 @@ test('metadata-only version check requires the official published tag and never 
   let calls=0;
   await assert.rejects(readPublishedVersion(async()=>{ calls++; return Response.redirect('https://example.com'); }));
   assert.equal(calls,1);
-  const pkg='dsh-purge-community-1.7.11.tgz';
+  const pkg='dsh-unbound-1.7.11.tgz';
   const asset={name:pkg,digest:'sha256:'+'a'.repeat(64),browser_download_url:`https://github.com/${repo}/releases/download/v1.7.11/${pkg}`};
   const check=request=>withUpdateEnvironment({},()=>checkUpdate({request,installSites:()=>[]}),{});
   for(const [assets,ok] of [[[asset],true],[[],false],[[{...asset,browser_download_url:'https://other.example/'+pkg}],false]]){

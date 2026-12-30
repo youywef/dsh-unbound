@@ -40,7 +40,7 @@ Each scenario uses a new home. The bootstrap must reject an uninitialized profil
 | Official first installation | None | Actual `dsh plugin add` with the candidate archive |
 | Community first installation | None | Candidate bootstrap CLI, local archive and SHA256 |
 | Legacy migration | Original `dsh-purge@1.1.71` | Candidate bootstrap CLI |
-| Community upgrade | `dsh-purge-community@1.6.47` | Candidate bootstrap CLI |
+| Community upgrade | `dsh-unbound@1.6.47` | Candidate bootstrap CLI |
 | Alias upgrade | Community 1.6.47 installed as `dsh-purge` | Candidate bootstrap CLI |
 
 For each scenario the test checks dry-run immutability, installed package identity and dependencies in a fresh process, bundle references, snapshot rollback, a subsequent upgrade, and preservation of settings and user edits made after the snapshot. Empty pre-installation snapshots must explicitly refuse rollback because they contain no prior plugin; they are not described as an uninstall facility.

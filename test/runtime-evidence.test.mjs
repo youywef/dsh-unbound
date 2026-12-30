@@ -93,10 +93,10 @@ test("matching profile version renews a stale real stamp without claiming boot v
     process.env.DSH_HOME = home;
     const profile = path.join(home, "profiles", "desktop");
     process.env.PURGE_PROFILE_DIR = profile;
-    const pkgDir = path.join(profile, "node_modules", "dsh-purge-community");
+    const pkgDir = path.join(profile, "node_modules", "dsh-unbound");
     fs.mkdirSync(pkgDir, { recursive: true });
     fs.writeFileSync(path.join(profile, "package.json"), "{}");
-    fs.writeFileSync(path.join(pkgDir, "package.json"), JSON.stringify({ name: "dsh-purge-community", version: runningVersion() }));
+    fs.writeFileSync(path.join(pkgDir, "package.json"), JSON.stringify({ name: "dsh-unbound", version: runningVersion() }));
     const stampDir = path.join(home, "dsh-purge");
     fs.mkdirSync(stampDir, { recursive: true });
     fs.writeFileSync(path.join(stampDir, "applied.json"), JSON.stringify({ version: "0.0.1", phase: "boot-verified", pid: 1 }));

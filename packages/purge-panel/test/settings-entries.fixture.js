@@ -41,8 +41,8 @@ window.testEntries = async () => {
   if (!slots.get("sidebar.panellist:dsh-purge"))
     throw Error("missing sidebar link");
   const sidebar = entry("sidebar", "main:dsh-purge");
-  const bundle = entry("bundle", "plugins.bundle.config:dsh-purge-community");
-  const row = entry("row", "plugins.row.config:dsh-purge-community#dsh-purge");
+  const bundle = entry("bundle", "plugins.bundle.config:dsh-unbound");
+  const row = entry("row", "plugins.row.config:dsh-unbound#dsh-purge");
   // Narrow WebViews and touch PCs must accept the inline notice before settings mount.
   if (__PHONE_WEB__ && !matchMedia("(max-width: 720px)").matches)
     throw Error("dsh-go check requires a narrow viewport");

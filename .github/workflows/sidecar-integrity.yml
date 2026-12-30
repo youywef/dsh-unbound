@@ -132,7 +132,7 @@ jobs:
           $candidate = Join-Path $env:RUNNER_TEMP 'purge-candidate'
           New-Item -ItemType Directory -Path $baseline, $candidate | Out-Null
           $archive = Join-Path $baseline 'baseline.tgz'
-          curl.exe --fail --location --retry 2 --max-time 90 --output $archive https://github.com/kingcharleslzy-ai/dsh-purge/releases/download/v1.8.3/dsh-purge-community-1.8.3.tgz
+          curl.exe --fail --location --retry 2 --max-time 90 --output $archive https://github.com/youywef/dsh-unbound/releases/download/v1.8.3/dsh-unbound-1.8.3.tgz
           if ($LASTEXITCODE -or (Get-FileHash $archive).Hash -ne '98cf11e562f25a119785ff61ec36fc42858494dce7c34f5be1f26640866a5e42') { throw 'Unexpected baseline' }
           tar -xf $archive -C $baseline
           if ($LASTEXITCODE) { throw 'Baseline extraction failed' }

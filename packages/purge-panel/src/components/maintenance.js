@@ -984,7 +984,7 @@ export function CommunityMaintenance({
       h(
         "a",
         {
-          href: "https://github.com/kingcharleslzy-ai/dsh-purge/releases",
+          href: "https://github.com/youywef/dsh-unbound/releases",
           target: "_blank",
           rel: "noreferrer",
         },

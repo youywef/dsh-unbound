@@ -20,7 +20,7 @@ import { WelcomeNotice } from "./components/welcome.js";
 import { EnvAdaptSendGate } from "./components/env-gate.js";
 import { CompactionGuardNotice } from "./components/compaction-guard.js";
 
-export const name = __COMMUNITY__ ? "dsh-purge-community" : "dsh-purge-panel";
+export const name = __COMMUNITY__ ? "dsh-unbound" : "dsh-purge-panel";
 
 export const inject = ["slots", "locale"];
 
@@ -188,7 +188,7 @@ export function apply(ctx) {
     ctx.slots.register(
       {
         name: "plugins.bundle.config",
-        key: __COMMUNITY__ ? "dsh-purge-community" : "dsh-purge-panel",
+        key: __COMMUNITY__ ? "dsh-unbound" : "dsh-purge-panel",
         inject: () => ({ t }),
       },
       DetailSettings,

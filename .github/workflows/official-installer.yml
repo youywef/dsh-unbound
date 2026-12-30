@@ -77,7 +77,7 @@ jobs:
         shell: pwsh
         run: |
           $version = node -p "require('./package.json').version"
-          $pkg = "dsh-purge-community-$version.tgz"
+          $pkg = "dsh-unbound-$version.tgz"
           if ($env:GITHUB_EVENT_NAME -eq 'push') {
             $hash = (Get-FileHash -LiteralPath $pkg -Algorithm SHA256).Hash
             if ("$hash  $pkg" -notin (Get-Content SHA256SUMS.txt)) { throw 'Release digest mismatch' }

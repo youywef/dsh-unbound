@@ -33,9 +33,9 @@ try {
   }
   if(process.platform === 'win32' && !process.env.PURGE_TEST_NEXT_DSH) {
     // Replay only inside this disposable fixture: the host suppresses pnpm output.
-    const restored=path.join(home,'dsh-purge-community/restored');
+    const restored=path.join(home,'dsh-unbound/restored');
     for(const stage of fs.existsSync(restored)?fs.readdirSync(restored):[]) {
-      const archive=path.join(restored,stage,'dsh-purge-community/dsh-purge-community.tgz');
+      const archive=path.join(restored,stage,'dsh-unbound/dsh-unbound.tgz');
       if(!fs.existsSync(archive))continue;
       try {
         const output=execFileSync(process.execPath,[path.join(fixture,'node_modules/pnpm/bin/pnpm.cjs'),'add',archive,'--reporter=ndjson'],{cwd:path.join(home,'profiles/web'),env,timeout:120000,encoding:'utf8',maxBuffer:4e6});

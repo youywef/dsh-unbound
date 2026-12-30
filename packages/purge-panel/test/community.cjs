@@ -194,7 +194,7 @@ assert(
   headStyles[0].textContent.includes(".dshp-dock{display:none!important}"),
 );
 if (process.env.PANEL_CLIENT) {
-  assert.equal(plugin.name, "dsh-purge-community");
+  assert.equal(plugin.name, "dsh-unbound");
   assert(!seats.some((seat) => seat.spec.id === "dsh-purge-rewind"));
 }
 const railSeat = seats.find((x) => x.spec.name === "sidebar.panellist");
